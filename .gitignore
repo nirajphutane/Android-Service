@@ -1,0 +1,44 @@
+# Gradle
+.gradle/
+build/
+*/build/
+!gradle/wrapper/gradle-wrapper.jar   # keep wrapper jar
+!gradlew                             # keep gradlew script
+!gradlew.bat                         # keep gradlew.bat script
+!gradle.properties                   # keep gradle config
+!settings.gradle*                    # keep project settings
+!build.gradle*                       # keep build scripts
+
+# Local configuration (do not share)
+local.properties
+
+# Android Studio / IntelliJ
+*.iml
+.idea/
+misc.xml
+deploymentTargetDropDown.xml
+render.experimental.xml
+
+# MacOS
+.DS_Store
+
+# Generated files
+captures/
+output-metadata.json
+.externalNativeBuild/
+.cxx/
+
+# App bundles / APKs
+*.aab
+*.apk
+
+# Keystore files (DO NOT commit!)
+*.jks
+*.keystore
+
+# Google Services (Firebase/Play Services config)
+google-services.json
+
+# Logs & profiling
+*.log
+*.hprof
