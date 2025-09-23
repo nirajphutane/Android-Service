@@ -9,9 +9,10 @@ import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import kotlinx.coroutines.CoroutineScope
+import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.FlowCollector
 import kotlinx.coroutines.flow.SharedFlow
@@ -23,21 +24,21 @@ import kotlinx.coroutines.withContext
 import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.EmptyCoroutineContext
 
+context(Fragment)
 fun <T> Flow<T>.collectWithLifecycle(
-    fragment: Fragment,
     lifeCycleState: Lifecycle.State = Lifecycle.State.STARTED,
     collector: FlowCollector<T>
-) = fragment.run {
+) = this@Fragment.run {
     viewLifecycleOwner.lifecycleScope.launch {
         viewLifecycleOwner.repeatOnLifecycle(lifeCycleState) { collect(collector) }
     }
 }
 
+context(ComponentActivity)
 fun <T> Flow<T>.collectWithLifecycle(
-    activity: ComponentActivity,
     lifeCycleState: Lifecycle.State = Lifecycle.State.STARTED,
     collector: FlowCollector<T>
-) = activity.run {
+) = this@ComponentActivity.run {
     lifecycleScope.launch {
         repeatOnLifecycle(lifeCycleState) { collect(collector) }
     }
@@ -91,6 +92,8 @@ fun <T> SharedFlow<T>.toProduceState(
     }
 }
 
-fun <T> Flow<T>.toStateFlow(coroutineScope: CoroutineScope, initialValue: T?): StateFlow<T?> = stateIn(coroutineScope, SharingStarted.WhileSubscribed(5000), initialValue)
+context(ViewModel)
+fun <T> Flow<T>.toStateFlow(initialValue: T?): StateFlow<T?> = stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), initialValue)
 
-fun <T> Flow<T>.toNonNullStateFlow(coroutineScope: CoroutineScope, initialValue: T): StateFlow<T> = stateIn(coroutineScope, SharingStarted.WhileSubscribed(5000), initialValue)
+context(ViewModel)
+fun <T> Flow<T>.toNonNullStateFlow(initialValue: T): StateFlow<T> = stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), initialValue)

@@ -30,7 +30,7 @@ class TimerActivity: AbstractAppActivity() {
         super.onCreate(savedInstanceState)
         timerServiceIntent = Intent(this, TimerService::class.java)
 
-        viewModel.actions.collectWithLifecycle(this) {
+        viewModel.actions.collectWithLifecycle {
             when(it) {
                 is TimerViewModel.Action.Start -> startCountDownService(it.limit)
                 TimerViewModel.Action.Stop -> stopCountDownService()

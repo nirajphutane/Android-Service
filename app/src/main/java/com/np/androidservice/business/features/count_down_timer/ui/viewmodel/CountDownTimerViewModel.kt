@@ -31,7 +31,7 @@ class CountDownTimerViewModel @Inject constructor(
 
     private val service: StateFlow<CountDownTimerService?> = serviceConnectionHandler.binderState
         .map { binder -> binder?.getService() }
-        .toStateFlow(viewModelScope, null)
+        .toStateFlow(null)
 
     private val timer = service
         .filterNotNull()

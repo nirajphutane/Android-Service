@@ -25,7 +25,7 @@ class CountDownCountDownTimerActivity: AbstractCountDownTimerLifecycleEventActiv
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        viewModel.actions.collectWithLifecycle(this) {
+        viewModel.actions.collectWithLifecycle {
             when(it) {
                 CountDownTimerViewModel.Actions.Initial -> Unit
                 is CountDownTimerViewModel.Actions.Start -> startCountDownService(it.limit)
