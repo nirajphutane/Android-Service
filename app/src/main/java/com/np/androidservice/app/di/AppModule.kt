@@ -1,4 +1,4 @@
-package com.np.composefragmentnavigation.app.di
+package com.np.androidservice.app.di
 
 import com.np.androidservice.core.common.ui.di.qualifiers.ApplicationScope
 import dagger.Module
