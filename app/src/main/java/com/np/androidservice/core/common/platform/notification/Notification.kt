@@ -1,5 +1,6 @@
 package com.np.androidservice.core.common.platform.notification
 
+import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import androidx.core.app.NotificationCompat
@@ -14,7 +15,17 @@ class Notification @Inject constructor(
     private val channelName = "My Channel"
     private val channelId = "1"
 
-    private val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+    private val notificationManager = context.getSystemService(NotificationManager::class.java)
+
+    init{
+        notificationManager.createNotificationChannel(
+            NotificationChannel(
+                channelId,
+                channelName,
+                NotificationManager.IMPORTANCE_DEFAULT
+            )
+        )
+    }
 
     fun create(title: String, message: String, ongoing: Boolean = false): android.app.Notification = NotificationCompat.Builder(context, channelId)
         .setContentTitle(title)
